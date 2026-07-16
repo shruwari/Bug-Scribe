@@ -1,0 +1,2222 @@
+{
+  "info": {
+    "_postman_id": "e2ab1b15-d426-48a4-b30c-f80479c7432e",
+    "name": "The Para Bank REST API",
+    "description": "## The Para Bank REST API\n\nThis collection contains automated tests for the ParaBank REST API, covering customer details retrieval and validation scenarios.\n\n---\n\n## Defect Log\n\n### \\[BUG-001\\] customerId=404 returns HTTP 404 instead of HTTP 400\n\n- **Severity:** Medium\n    \n- **Endpoint:** GET /customers/{{customerId}}\n    \n- **Observed Behavior:** When customerId=404 is passed, the API returns HTTP 404 Not Found.\n    \n- **Expected Behavior:** Invalid Customer IDs (including numeric values that don't correspond to real customers) should return HTTP 400 Bad Request, consistent with other invalid ID scenarios.\n    \n- **Steps to Reproduce:**\n    \n    1. Send GET /customers/404\n        \n    2. Observe response status\n        \n- **Status:** Open",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48190325",
+    "_collection_link": "https://go.postman.co/collection/48190325-e2ab1b15-d426-48a4-b30c-f80479c7432e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Customer Details",
+      "item": [
+        {
+          "name": "Get Customer Details – Customer ID = -1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.variables.set(\"customerId\", \"-1\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.not.equal(404);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "{{customerId}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Details – Customer ID =99999999",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.variables.set(\"customerId\", \"9999999999999999999999\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.not.equal(404);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "{{customerId}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Details –  Customer ID = 12212.123",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.variables.set(\"customerId\", \"12212.123\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.not.equal(404);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "{{customerId}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Details –  Customer ID =12213+1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.variables.set(\"customerId\", \"12213\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.not.equal(404);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "{{customerId}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Details – Customer ID =\" \"",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.variables.set(\"customerId\", \" \");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.not.equal(404);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "{{customerId}}"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "basic"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Customer Details – Customer ID = Valid",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", 12212);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followAuthorizationHeader": true,
+        "disabledSystemHeaders": {
+          "accept": true
+        }
+      },
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "demo",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "john",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Details – Customer ID = empty",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", \"\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Details – Customer ID = ABCD",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", \"ABCD\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followAuthorizationHeader": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Details – Customer ID = -1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", \"haghsg\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Details – Customer ID = 9999999999",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", \"haghsg\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Details – Customer ID = +#",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", \"haghsg\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Details – Customer ID = 12213.123",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", 12213.123);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Details – Customer ID = 12213+1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", 12213.123);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/customers/{{customerId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "{{customerId}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Transaction Details - Amount -0 and Account Id =0",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", 12213.123);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/:accountId/transactions/amount/:amount",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            ":accountId",
+            "transactions",
+            "amount",
+            ":amount"
+          ],
+          "variable": [
+            {
+              "key": "accountId",
+              "value": "0000000"
+            },
+            {
+              "key": "amount",
+              "value": "00000000"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl -X GET \"{{baseUrl}}/customers/{{customerId}}\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Transaction Details - Account No - 0 amount 0.8",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.variables.set(\"customerId\", 12213.123);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {",
+              "    pm.expect(pm.response.code).to.not.equal(404);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/:accountId/transactions/amount/:amount",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            ":accountId",
+            "transactions",
+            "amount",
+            ":amount"
+          ],
+          "variable": [
+            {
+              "key": "accountId",
+              "value": "0000000"
+            },
+            {
+              "key": "amount",
+              "value": "0.8888888888888"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Positions for Customer - Customer ID = 622626266222",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/customers/:customerId/positions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            ":customerId",
+            "positions"
+          ],
+          "variable": [
+            {
+              "key": "customerId",
+              "value": "89987867676",
+              "description": "Customer's id"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "default response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customers/:customerId/positions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                ":customerId",
+                "positions"
+              ],
+              "variable": [
+                {
+                  "key": "customerId",
+                  "value": "7551",
+                  "description": "Customer's id"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "uuid": "f507cc92-b673-4a38-a62a-7730d85e6eb5"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"positionId\": 7812,\n    \"customerId\": 6837,\n    \"name\": \"string\",\n    \"symbol\": \"string\",\n    \"shares\": 6723,\n    \"purchasePrice\": 8558.429636483614\n  },\n  {\n    \"positionId\": 3957,\n    \"customerId\": 449,\n    \"name\": \"string\",\n    \"symbol\": \"string\",\n    \"shares\": 1759,\n    \"purchasePrice\": 7007.7119467540115\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Post Deposit funds  = String value not numerical",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/deposit?accountId=&amount=shruti",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "deposit"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "",
+              "description": "Customer funds target account"
+            },
+            {
+              "key": "amount",
+              "value": "shruti",
+              "description": "Amount"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "default response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/deposit?accountId=7551&amount=6143.324450641115",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deposit"
+              ],
+              "query": [
+                {
+                  "description": "Customer funds target account",
+                  "key": "accountId",
+                  "value": "7551"
+                },
+                {
+                  "description": "Amount",
+                  "key": "amount",
+                  "value": "6143.324450641115"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "uuid": "861fcef7-d22e-47ae-ac29-946ba4906dc3"
+            }
+          ],
+          "cookie": [],
+          "body": "string"
+        }
+      ]
+    },
+    {
+      "name": "Update customer information - Mismatched Data Type with invalid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/customers/update/:customerId?firstName=string&lastName=string&street=string&city=string&state=string&zipCode=string&phoneNumber=under&ssn=string&username=string&password=string",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "customers",
+            "update",
+            ":customerId"
+          ],
+          "query": [
+            {
+              "key": "firstName",
+              "value": "string",
+              "description": "Customer's given (first) name"
+            },
+            {
+              "key": "lastName",
+              "value": "string",
+              "description": "Customer's surname (last name)"
+            },
+            {
+              "key": "street",
+              "value": "string",
+              "description": "Street Address including bilding number and apartment (if any)"
+            },
+            {
+              "key": "city",
+              "value": "string",
+              "description": "City"
+            },
+            {
+              "key": "state",
+              "value": "string",
+              "description": "US state or Region name"
+            },
+            {
+              "key": "zipCode",
+              "value": "string",
+              "description": "ZIP code or province id"
+            },
+            {
+              "key": "phoneNumber",
+              "value": "under",
+              "description": "Contact Phone Number"
+            },
+            {
+              "key": "ssn",
+              "value": "string",
+              "description": "Social Security Number"
+            },
+            {
+              "key": "username",
+              "value": "string",
+              "description": "Customer's user name"
+            },
+            {
+              "key": "password",
+              "value": "string",
+              "description": "Customer's password"
+            }
+          ],
+          "variable": [
+            {
+              "key": "customerId",
+              "value": "7551",
+              "description": "Customer's id"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "default response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customers/update/:customerId?firstName=string&lastName=string&street=string&city=string&state=string&zipCode=string&phoneNumber=string&ssn=string&username=string&password=string",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customers",
+                "update",
+                ":customerId"
+              ],
+              "query": [
+                {
+                  "description": "Customer's given (first) name",
+                  "key": "firstName",
+                  "value": "string"
+                },
+                {
+                  "description": "Customer's surname (last name)",
+                  "key": "lastName",
+                  "value": "string"
+                },
+                {
+                  "description": "Street Address including bilding number and apartment (if any)",
+                  "key": "street",
+                  "value": "string"
+                },
+                {
+                  "description": "City",
+                  "key": "city",
+                  "value": "string"
+                },
+                {
+                  "description": "US state or Region name",
+                  "key": "state",
+                  "value": "string"
+                },
+                {
+                  "description": "ZIP code or province id",
+                  "key": "zipCode",
+                  "value": "string"
+                },
+                {
+                  "description": "Contact Phone Number",
+                  "key": "phoneNumber",
+                  "value": "string"
+                },
+                {
+                  "description": "Social Security Number",
+                  "key": "ssn",
+                  "value": "string"
+                },
+                {
+                  "description": "Customer's user name",
+                  "key": "username",
+                  "value": "string"
+                },
+                {
+                  "description": "Customer's password",
+                  "key": "password",
+                  "value": "string"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "customerId",
+                  "value": "7551",
+                  "description": "Customer's id"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "uuid": "a6871857-7247-4e34-96d2-83e29fe3beeb"
+            }
+          ],
+          "cookie": [],
+          "body": "string"
+        }
+      ]
+    },
+    {
+      "name": "Post Transfer funds - amount = 'Any String'",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/transfer?fromAccountId=7551&toAccountId=7551&amount=undefined",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "transfer"
+          ],
+          "query": [
+            {
+              "key": "fromAccountId",
+              "value": "7551",
+              "description": "Customer funds source account"
+            },
+            {
+              "key": "toAccountId",
+              "value": "7551",
+              "description": "Customer funds target account"
+            },
+            {
+              "key": "amount",
+              "value": "undefined",
+              "description": "Amount"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "default response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/transfer?fromAccountId=7551&toAccountId=7551&amount=6143.324450641115",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "transfer"
+              ],
+              "query": [
+                {
+                  "description": "Customer funds source account",
+                  "key": "fromAccountId",
+                  "value": "7551"
+                },
+                {
+                  "description": "Customer funds target account",
+                  "key": "toAccountId",
+                  "value": "7551"
+                },
+                {
+                  "description": "Amount",
+                  "key": "amount",
+                  "value": "6143.324450641115"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "uuid": "d58da597-8bfc-4b81-8f30-96c870f9a9fd"
+            }
+          ],
+          "cookie": [],
+          "body": "string"
+        }
+      ]
+    },
+    {
+      "name": "Request a loan - downPayment < amount",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 200 (200 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/requestLoan?customerId=7551&amount=6143.324450641115&downPayment=56565656565656565656&fromAccountId=7551",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "requestLoan"
+          ],
+          "query": [
+            {
+              "key": "customerId",
+              "value": "7551",
+              "description": "Customer's id"
+            },
+            {
+              "key": "amount",
+              "value": "6143.324450641115",
+              "description": "Amount"
+            },
+            {
+              "key": "downPayment",
+              "value": "56565656565656565656",
+              "description": "Downpayment for the loan"
+            },
+            {
+              "key": "fromAccountId",
+              "value": "7551",
+              "description": "Customer funds source account"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "default response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/requestLoan?customerId=7551&amount=6143.324450641115&downPayment=6143.324450641115&fromAccountId=7551",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "requestLoan"
+              ],
+              "query": [
+                {
+                  "description": "Customer's id",
+                  "key": "customerId",
+                  "value": "7551"
+                },
+                {
+                  "description": "Amount",
+                  "key": "amount",
+                  "value": "6143.324450641115"
+                },
+                {
+                  "description": "Downpayment for the loan",
+                  "key": "downPayment",
+                  "value": "6143.324450641115"
+                },
+                {
+                  "description": "Customer funds source account",
+                  "key": "fromAccountId",
+                  "value": "7551"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "uuid": "804b3118-4701-42b8-b665-eee6f54ebc7b"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"loanProviderName\": \"string\",\n  \"responseDate\": \"2004-04-11T01:46:28.705Z\",\n  \"approved\": true,\n  \"message\": \"string\",\n  \"accountId\": 1615\n}"
+        }
+      ]
+    },
+    {
+      "name": "Request a loan - downPayment ='Any String Value'",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 200 (200 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/requestLoan?customerId=7551&amount=6143.324450641115&downPayment=56565656565656565656&fromAccountId=7551",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "requestLoan"
+          ],
+          "query": [
+            {
+              "key": "customerId",
+              "value": "7551",
+              "description": "Customer's id"
+            },
+            {
+              "key": "amount",
+              "value": "6143.324450641115",
+              "description": "Amount"
+            },
+            {
+              "key": "downPayment",
+              "value": "56565656565656565656",
+              "description": "Downpayment for the loan"
+            },
+            {
+              "key": "fromAccountId",
+              "value": "7551",
+              "description": "Customer funds source account"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "default response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/requestLoan?customerId=7551&amount=6143.324450641115&downPayment=6143.324450641115&fromAccountId=7551",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "requestLoan"
+              ],
+              "query": [
+                {
+                  "description": "Customer's id",
+                  "key": "customerId",
+                  "value": "7551"
+                },
+                {
+                  "description": "Amount",
+                  "key": "amount",
+                  "value": "6143.324450641115"
+                },
+                {
+                  "description": "Downpayment for the loan",
+                  "key": "downPayment",
+                  "value": "6143.324450641115"
+                },
+                {
+                  "description": "Customer funds source account",
+                  "key": "fromAccountId",
+                  "value": "7551"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "uuid": "804b3118-4701-42b8-b665-eee6f54ebc7b"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"loanProviderName\": \"string\",\n  \"responseDate\": \"2004-04-11T01:46:28.705Z\",\n  \"approved\": true,\n  \"message\": \"string\",\n  \"accountId\": 1615\n}"
+        }
+      ]
+    },
+    {
+      "name": "Post Pay bill amount = 'Any String Value'",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 500 (500 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(500);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"string\",\n  \"address\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zipCode\": \"string\"\n  },\n  \"phoneNumber\": \"string\",\n  \"accountNumber\": 5692\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/billpay?accountId=7551&amount=6143.324450641115",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "billpay"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "7551",
+              "description": "Bill payment source account"
+            },
+            {
+              "key": "amount",
+              "value": "6143.324450641115",
+              "description": "Amount"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "default response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"address\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zipCode\": \"string\"\n  },\n  \"phoneNumber\": \"string\",\n  \"accountNumber\": 5692\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/billpay?accountId=7551&amount=6143.324450641115",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billpay"
+              ],
+              "query": [
+                {
+                  "description": "Bill payment source account",
+                  "key": "accountId",
+                  "value": "7551"
+                },
+                {
+                  "description": "Amount",
+                  "key": "amount",
+                  "value": "6143.324450641115"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "uuid": "bdfbf224-ad15-49e7-91eb-e923b192611b"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"payeeName\": \"string\",\n  \"amount\": 2034.9208346681392,\n  \"accountId\": 6254\n}"
+        }
+      ]
+    },
+    {
+      "name": "Post Pay bill amount = 'Any String Value' Copy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"string\",\n  \"address\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zipCode\": \"string\"\n  },\n  \"phoneNumber\": \"string\",\n  \"accountNumber\": 5692\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/billpay?accountId=7551&amount=456",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "billpay"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "7551",
+              "description": "Bill payment source account"
+            },
+            {
+              "key": "amount",
+              "value": "456",
+              "description": "Amount"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "default response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"address\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zipCode\": \"string\"\n  },\n  \"phoneNumber\": \"string\",\n  \"accountNumber\": 5692\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/billpay?accountId=7551&amount=6143.324450641115",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billpay"
+              ],
+              "query": [
+                {
+                  "description": "Bill payment source account",
+                  "key": "accountId",
+                  "value": "7551"
+                },
+                {
+                  "description": "Amount",
+                  "key": "amount",
+                  "value": "6143.324450641115"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "uuid": "bdfbf224-ad15-49e7-91eb-e923b192611b"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"payeeName\": \"string\",\n  \"amount\": 2034.9208346681392,\n  \"accountId\": 6254\n}"
+        }
+      ]
+    },
+    {
+      "name": "Post Set Parameters name - Invalid name/value",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 204 (204 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(204);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/setParameter/:name/:value",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "setParameter",
+            ":name",
+            ":value"
+          ],
+          "variable": [
+            {
+              "key": "name",
+              "value": "shruti",
+              "description": "Parameter Name"
+            },
+            {
+              "key": "value",
+              "value": "tiwri",
+              "description": "Parameter Value"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Post Pay Bill - amount = 'Any String Value'",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"string\",\n  \"address\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zipCode\": \"string\"\n  },\n  \"phoneNumber\": \"string\",\n  \"accountNumber\": 5692\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/billpay?accountId=7551&amount=shruyi",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "billpay"
+          ],
+          "query": [
+            {
+              "key": "accountId",
+              "value": "7551",
+              "description": "Bill payment source account"
+            },
+            {
+              "key": "amount",
+              "value": "shruyi",
+              "description": "Amount"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "default response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"address\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"state\": \"string\",\n    \"zipCode\": \"string\"\n  },\n  \"phoneNumber\": \"string\",\n  \"accountNumber\": 5692\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/billpay?accountId=7551&amount=6143.324450641115",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "billpay"
+              ],
+              "query": [
+                {
+                  "description": "Bill payment source account",
+                  "key": "accountId",
+                  "value": "7551"
+                },
+                {
+                  "description": "Amount",
+                  "key": "amount",
+                  "value": "6143.324450641115"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "uuid": "bdfbf224-ad15-49e7-91eb-e923b192611b"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"payeeName\": \"string\",\n  \"amount\": 2034.9208346681392,\n  \"accountId\": 6254\n}"
+        }
+      ]
+    },
+    {
+      "name": "Post create account Invalid entry",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is not 404 (404 is an error)\", function () {\r",
+              "    pm.expect(pm.response.code).to.not.equal(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?action=createAccount&customerId=89898&newAccountType=0&fromAccountId=gggg&username=john",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "action",
+              "value": "createAccount"
+            },
+            {
+              "key": "customerId",
+              "value": "89898"
+            },
+            {
+              "key": "newAccountType",
+              "value": "0"
+            },
+            {
+              "key": "fromAccountId",
+              "value": "gggg"
+            },
+            {
+              "key": "username",
+              "value": "john"
+            },
+            {
+              "key": "[REDACTED]",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "password",
+              "value": "demo",
+              "type": "text",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "demo",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "john",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "// ============================================================\r",
+          "// POST-RESPONSE SCRIPT — Get Customer Details\r",
+          "// Validates actual vs expected per row, logs bugs visibly in\r",
+          "// Postman's Test Results, files a Jira ticket per bug, and\r",
+          "// emails one summary report after the last iteration.\r",
+          "// ============================================================\r",
+          "\r",
+          "const testCase          = pm.iterationData.get(\"testCase\") || \"Unnamed case\";\r",
+          "const customerId        = pm.iterationData.get(\"customerId\");\r",
+          "const expectedStatus    = pm.iterationData.get(\"expectedStatus\");\r",
+          "const expectedFirstName = pm.iterationData.get(\"expectedFirstName\"); // optional\r",
+          "\r",
+          "const actualStatus = pm.response.code;\r",
+          "let actualBody;\r",
+          "try { actualBody = pm.response.json(); } catch (e) { actualBody = pm.response.text(); }\r",
+          "\r",
+          "const mismatches = [];\r",
+          "\r",
+          "// 1. Status code check\r",
+          "if (expectedStatus !== undefined && actualStatus !== Number(expectedStatus)) {\r",
+          "  mismatches.push(`Expected status ${expectedStatus}, got ${actualStatus}`);\r",
+          "}\r",
+          "\r",
+          "// 2. Field-level check (only when a real record is expected back)\r",
+          "if (expectedFirstName && actualBody && actualBody.firstName !== expectedFirstName) {\r",
+          "  mismatches.push(`Expected firstName \"${expectedFirstName}\", got \"${actualBody && actualBody.firstName}\"`);\r",
+          "}\r",
+          "\r",
+          "// 3. Security check — flag SSN exposure on every case, regardless of expectation\r",
+          "if (actualBody && actualBody.ssn) {\r",
+          "  mismatches.push(`SSN exposed with no authentication: ${actualBody.ssn}`);\r",
+          "}\r",
+          " \r",
+          "// 4. Performance sanity check\r",
+          "if (pm.response.responseTime > 3000) {\r",
+          "  mismatches.push(`Slow response: ${pm.response.responseTime}ms`);\r",
+          "}\r",
+          "\r",
+          "const bugFound = mismatches.length > 0;\r",
+          "\r",
+          "// This is what makes the result visible in Postman's Test Results tab\r",
+          "pm.test(`[${testCase}] customerId=${customerId} -> ${bugFound ? \"BUG FOUND\" : \"PASS\"}`, function () {\r",
+          "  pm.expect(bugFound, mismatches.join(\" | \")).to.eql(false);\r",
+          "});\r",
+          "\r",
+          "// ------------------------------------------------------------\r",
+          "// Accumulate bugs across iterations\r",
+          "// ------------------------------------------------------------\r",
+          "let bugLog = JSON.parse(pm.collectionVariables.get(\"bugLog\") || \"[]\");\r",
+          "\r",
+          "if (bugFound) {\r",
+          "  const bug = {\r",
+          "    testCase, customerId,\r",
+          "    endpoint: pm.request.url.toString(),\r",
+          "    expectedStatus, actualStatus,\r",
+          "    issues: mismatches,\r",
+          "    timestamp: new Date().toISOString()\r",
+          "  };\r",
+          "  bugLog.push(bug);\r",
+          "  pm.collectionVariables.set(\"bugLog\", JSON.stringify(bugLog));\r",
+          "\r",
+          "  // ---- File a Jira issue immediately for this bug ----\r",
+          "  pm.sendRequest({\r",
+          "    url: `${pm.environment.get(\"jiraBaseUrl\")}/rest/api/2/issue`,\r",
+          "    method: \"POST\",\r",
+          "    header: {\r",
+          "      \"Content-Type\": \"application/json\",\r",
+          "      \"Authorization\": \"Basic \" + btoa(`${pm.environment.get(\"jiraEmail\")}:${pm.environment.get(\"jiraApiToken\")}`)\r",
+          "    },\r",
+          "    body: {\r",
+          "      mode: \"raw\",\r",
+          "      raw: JSON.stringify({\r",
+          "        fields: {\r",
+          "          project: { key: pm.environment.get(\"jiraProjectKey\") },\r",
+          "          summary: `[API Bug] ${testCase} - customerId=${customerId}`,\r",
+          "          description: `Endpoint: ${bug.endpoint}\\nExpected status: ${expectedStatus}\\nActual status: ${actualStatus}\\nIssues:\\n${mismatches.map(m => \"- \" + m).join(\"\\n\")}`,\r",
+          "          issuetype: { name: \"Bug\" }\r",
+          "        }\r",
+          "      })\r",
+          "    }\r",
+          "  }, function (err, res) {\r",
+          "    if (err) console.error(\"Jira create-issue failed:\", err);\r",
+          "    else console.log(\"Jira issue created:\", res.json().key);\r",
+          "  });\r",
+          "}\r",
+          "\r",
+          "// ------------------------------------------------------------\r",
+          "// On the LAST iteration only, email the full summary\r",
+          "// ------------------------------------------------------------\r",
+          "if (pm.info.iteration === pm.info.iterationCount - 1) {\r",
+          "  const finalLog = JSON.parse(pm.collectionVariables.get(\"bugLog\") || \"[]\");\r",
+          "  const summaryHtml = finalLog.length === 0\r",
+          "    ? \"<p>All Get Customer Details test cases passed. No bugs found.</p>\"\r",
+          "    : `<h3>${finalLog.length} bug(s) found</h3><ul>` +\r",
+          "      finalLog.map(b => `<li><b>${b.testCase}</b> (customerId=${b.customerId}): ${b.issues.join(\"; \")}</li>`).join(\"\") +\r",
+          "      \"</ul>\";\r",
+          "\r",
+          "  pm.sendRequest({\r",
+          "    url: \"https://api.sendgrid.com/v3/mail/send\",\r",
+          "    method: \"POST\",\r",
+          "    header: {\r",
+          "      \"Content-Type\": \"application/json\",\r",
+          "      \"Authorization\": \"Bearer \" + pm.environment.get(\"sendgridApiKey\")\r",
+          "    },\r",
+          "    body: {\r",
+          "      mode: \"raw\",\r",
+          "      raw: JSON.stringify({\r",
+          "        personalizations: [{ to: [{ email: pm.environment.get(\"reportRecipient\") }] }],\r",
+          "        from: { email: pm.environment.get(\"reportSender\") },\r",
+          "        subject: `ParaBank API Test Report - ${finalLog.length} bug(s) found`,\r",
+          "        content: [{ type: \"text/html\", value: summaryHtml }]\r",
+          "      })\r",
+          "    }\r",
+          "  }, function (err, res) {\r",
+          "    if (err) console.error(\"Email send failed:\", err);\r",
+          "    else console.log(\"Report email sent, status:\", res.code);\r",
+          "  });\r",
+          "\r",
+          "  pm.collectionVariables.set(\"bugLog\", \"[]\"); // reset for next run\r",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "jiraBaseUrl",
+      "value": ""
+    },
+    {
+      "key": "jiraProjectKey",
+      "value": ""
+    },
+    {
+      "key": "jiraApiToken",
+      "value": ""
+    },
+    {
+      "key": "jiraEmail",
+      "value": ""
+    },
+    {
+      "key": "bugLog",
+      "value": ""
+    }
+  ]
+}
